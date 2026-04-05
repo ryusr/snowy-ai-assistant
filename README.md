@@ -2,7 +2,7 @@
 
 Snowy AI Assistant is a local-first voice-enabled assistant that combines a static browser UI, a Python bridge server, Groq-based chat and speech-to-text, Cartesia text-to-speech, web search routing, and lightweight calendar memory. The project is designed to feel like one cohesive assistant instead of a collection of disconnected demos.
 
-## Video Showcase
+## Demo
 https://youtu.be/40Z8ZtTFhw0?si=Bj_AAP5Byu_jveNJ
 
 ## Problem Before Development
