@@ -1,0 +1,14 @@
+[
+  {
+    "id": "note_001",
+    "date": "2030-01-15",
+    "title": "Project review",
+    "details": "Example calendar note format tracked in git. The real Calendar_note.json file is created at runtime and ignored.",
+    "category": "meeting",
+    "color": "#60a5fa",
+    "startTime": "09:00",
+    "endTime": "10:00",
+    "createdAt": "2030-01-01T09:00:00",
+    "updatedAt": "2030-01-01T09:00:00"
+  }
+]

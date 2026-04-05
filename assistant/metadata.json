@@ -1,0 +1,5 @@
+{
+  "name": "Snowy.ai",
+  "description": "A static Snowy.ai interface with cursor-following robot motion and Live Server support.",
+  "requestFramePermissions": []
+}

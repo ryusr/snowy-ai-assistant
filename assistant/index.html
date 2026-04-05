@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Snowy.ai interface powered by static HTML, CSS, and JavaScript."
+    />
+    <title>Snowy.ai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="background-grid" aria-hidden="true"></div>
+      <div class="background-glow glow-left" aria-hidden="true"></div>
+      <div class="background-glow glow-right" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <h1>Snowy<span>.ai</span></h1>
+        </div>
+        <button
+          class="settings-trigger"
+          id="settings-button"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="settings-shell"
+          aria-expanded="false"
+        >
+          Settings
+        </button>
+      </header>
+
+      <aside
+        class="side-panel side-panel-left is-open"
+        id="search-panel"
+        data-panel-window="search"
+        aria-label="Search results panel"
+      >
+        <button
+          class="side-panel-toggle side-panel-toggle-left"
+          id="search-panel-toggle"
+          type="button"
+          aria-controls="search-panel"
+          aria-expanded="true"
+        >
+          Search
+        </button>
+        <section class="side-panel-card">
+          <div class="side-panel-header" id="search-panel-handle" data-panel-handle="search">
+            <div>
+              <p class="side-panel-kicker">Search</p>
+              <h2>Search Results</h2>
+            </div>
+            <div class="side-panel-header-actions">
+              <button
+                class="side-panel-control"
+                id="search-panel-expand"
+                type="button"
+                aria-label="Expand search window"
+                title="Expand search window"
+              ></button>
+              <span class="side-panel-grip" aria-hidden="true"></span>
+            </div>
+          </div>
+          <p class="side-panel-description">
+            Results from `search_engine.py` will appear here whenever Snowy.ai uses web search.
+          </p>
+          <p class="side-panel-empty" id="search-panel-empty">
+            No search results yet.
+          </p>
+          <div class="side-panel-scroll side-panel-list" id="search-panel-list"></div>
+        </section>
+      </aside>
+
+      <aside
+        class="side-panel side-panel-right is-open"
+        id="chat-panel"
+        data-panel-window="chat"
+        aria-label="Chat history panel"
+      >
+        <button
+          class="side-panel-toggle side-panel-toggle-right"
+          id="chat-panel-toggle"
+          type="button"
+          aria-controls="chat-panel"
+          aria-expanded="true"
+        >
+          History
+        </button>
+        <section class="side-panel-card">
+          <div class="side-panel-header" id="chat-panel-handle" data-panel-handle="chat">
+            <div>
+              <p class="side-panel-kicker">History</p>
+              <h2>Chat View</h2>
+            </div>
+            <div class="side-panel-header-actions">
+              <button
+                class="side-panel-control"
+                id="chat-panel-expand"
+                type="button"
+                aria-label="Expand chat window"
+                title="Expand chat window"
+              ></button>
+              <span class="side-panel-grip" aria-hidden="true"></span>
+            </div>
+          </div>
+          <p class="side-panel-description">
+            Conversation history and search-backed turns are stored here for quick review.
+          </p>
+          <p class="side-panel-empty" id="chat-panel-empty">
+            Your chat history will appear here.
+          </p>
+          <div class="side-panel-scroll side-panel-list" id="chat-panel-list"></div>
+        </section>
+      </aside>
+
+      <aside
+        class="side-panel side-panel-right"
+        id="calendar-panel"
+        data-panel-window="calendar"
+        aria-label="Calendar notes panel"
+      >
+        <button
+          class="side-panel-toggle side-panel-toggle-right"
+          id="calendar-panel-toggle"
+          type="button"
+          aria-controls="calendar-panel"
+          aria-expanded="false"
+        >
+          Calendar
+        </button>
+        <section class="side-panel-card calendar-panel-card">
+          <div class="side-panel-header" id="calendar-panel-handle" data-panel-handle="calendar">
+            <div>
+              <p class="side-panel-kicker">Calendar</p>
+              <h2>Planner View</h2>
+            </div>
+            <div class="side-panel-header-actions">
+              <button
+                class="side-panel-control"
+                id="calendar-panel-expand"
+                type="button"
+                aria-label="Expand calendar window"
+                title="Expand calendar window"
+              ></button>
+              <span class="side-panel-grip" aria-hidden="true"></span>
+            </div>
+          </div>
+          <p class="side-panel-description">
+            Create notes from today up to the next 50 years. Snowy.ai will use them for future schedule questions.
+          </p>
+
+          <div class="side-panel-scroll calendar-scroll">
+            <section class="calendar-shell" aria-label="Calendar planner">
+              <div class="calendar-toolbar">
+                <button class="calendar-toolbar-button" id="calendar-prev" type="button">Prev</button>
+                <label class="calendar-month-picker-wrap" for="calendar-month-picker">
+                  <span>Month</span>
+                  <input id="calendar-month-picker" type="month" />
+                </label>
+                <button class="calendar-toolbar-button" id="calendar-next" type="button">Next</button>
+                <button class="calendar-toolbar-button is-accent" id="calendar-today" type="button">
+                  Today
+                </button>
+              </div>
+
+              <div class="calendar-selected-card">
+                <div>
+                  <p class="calendar-section-kicker">Selected Date</p>
+                  <h3 id="calendar-selected-date">-</h3>
+                </div>
+                <p class="calendar-status" id="calendar-status" aria-live="polite"></p>
+              </div>
+
+              <div class="calendar-weekdays" aria-hidden="true">
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+                <span>Sun</span>
+              </div>
+
+              <div class="calendar-grid" id="calendar-grid"></div>
+
+              <section class="calendar-notes-section">
+                <div class="calendar-section-header">
+                  <div>
+                    <p class="calendar-section-kicker">Daily Notes</p>
+                    <h3>Pinned Events</h3>
+                  </div>
+                  <span class="calendar-note-count" id="calendar-note-count">0</span>
+                </div>
+                <p class="calendar-empty" id="calendar-note-empty">No notes for this date yet.</p>
+                <div class="calendar-note-list" id="calendar-note-list"></div>
+              </section>
+
+              <p class="calendar-editor-hint" id="calendar-editor-hint">
+                Click a date in the calendar to start creating a note.
+              </p>
+
+              <section class="calendar-editor-section" id="calendar-editor-section" hidden>
+                <div class="calendar-section-header">
+                  <div>
+                    <p class="calendar-section-kicker">New Note</p>
+                    <h3>Create Note</h3>
+                  </div>
+                </div>
+
+                <form class="calendar-form" id="calendar-form" autocomplete="off">
+                  <label class="calendar-field">
+                    <span>Title</span>
+                    <input id="calendar-title" name="title" type="text" maxlength="160" placeholder="Meeting title" />
+                  </label>
+
+                  <div class="calendar-form-grid">
+                    <label class="calendar-field">
+                      <span>Activity Type</span>
+                      <select id="calendar-category" name="category">
+                        <option value="meeting">Meeting</option>
+                        <option value="task">Task</option>
+                        <option value="reminder">Reminder</option>
+                        <option value="personal">Personal</option>
+                        <option value="study">Study</option>
+                        <option value="travel">Travel</option>
+                        <option value="health">Health</option>
+                        <option value="general">General</option>
+                      </select>
+                    </label>
+
+                    <label class="calendar-field">
+                      <span>Color</span>
+                      <div class="calendar-color-row">
+                        <input id="calendar-color" name="color" type="color" value="#60a5fa" />
+                        <div class="calendar-color-presets" id="calendar-color-presets">
+                          <button class="calendar-color-swatch" type="button" data-color="#60a5fa" style="--swatch:#60a5fa"></button>
+                          <button class="calendar-color-swatch" type="button" data-color="#34d399" style="--swatch:#34d399"></button>
+                          <button class="calendar-color-swatch" type="button" data-color="#f59e0b" style="--swatch:#f59e0b"></button>
+                          <button class="calendar-color-swatch" type="button" data-color="#f472b6" style="--swatch:#f472b6"></button>
+                          <button class="calendar-color-swatch" type="button" data-color="#a78bfa" style="--swatch:#a78bfa"></button>
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+
+                  <div class="calendar-form-grid">
+                    <label class="calendar-field">
+                      <span>From</span>
+                      <input id="calendar-start-time" name="startTime" type="time" value="09:00" />
+                    </label>
+                    <label class="calendar-field">
+                      <span>To</span>
+                      <input id="calendar-end-time" name="endTime" type="time" value="10:00" />
+                    </label>
+                  </div>
+
+                  <label class="calendar-field">
+                    <span>Details</span>
+                    <textarea
+                      id="calendar-details"
+                      name="details"
+                      maxlength="4000"
+                      placeholder="Add location, contacts, or anything Snowy.ai should remember."
+                    ></textarea>
+                  </label>
+
+                  <button class="calendar-save-button" id="calendar-save-button" type="submit">
+                    Save Note
+                  </button>
+                </form>
+              </section>
+            </section>
+          </div>
+        </section>
+      </aside>
+
+      <main class="stage">
+        <div class="title-lockup" aria-hidden="true">
+          <h2>Snowy.ai</h2>
+        </div>
+
+        <section class="robot-layer" aria-label="Snowy.ai">
+          <div class="message-bubble" id="message-bubble" hidden>
+            <div class="message-content" id="message-content"></div>
+            <div class="loading-dots" id="loading-dots" hidden>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="message-sources" id="message-sources"></div>
+            <div class="message-tail" aria-hidden="true"></div>
+          </div>
+
+          <button class="robot" id="robot" type="button" aria-label="Snowy.ai">
+            <span class="robot-hand left" id="left-hand"></span>
+            <span class="robot-hand right" id="right-hand"></span>
+
+            <span class="robot-head">
+              <span class="robot-face">
+                <span class="eye-track" id="eye-track">
+                  <span class="eye-bar"></span>
+                  <span class="eye-bar"></span>
+                </span>
+                <span class="mouth"></span>
+              </span>
+            </span>
+          </button>
+        </section>
+      </main>
+
+      <div class="voice-dock">
+        <button
+          class="voice-toggle"
+          id="voice-toggle"
+          type="button"
+          aria-pressed="false"
+          title="Toggle voice mode"
+        >
+          Click to start voice mode
+        </button>
+        <p class="voice-status" id="voice-status" aria-live="polite" hidden></p>
+      </div>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <div class="composer-field">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Type a message..."
+            aria-label="Type a message"
+          />
+          <div class="composer-actions">
+            <button class="icon-button icon-button-muted" id="search-toggle" type="button" title="Toggle web search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <circle cx="12" cy="12" r="8"></circle>
+                <path d="M4 12h16M12 4a13 13 0 0 1 0 16M12 4a13 13 0 0 0 0 16"></path>
+              </svg>
+            </button>
+            <button class="icon-button icon-button-primary" id="send-button" type="submit" title="Send message">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M21 3 10 14"></path>
+                <path d="m21 3-7 18-4-7-7-4 18-7Z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <footer class="footer-note">
+        &copy; 2026 SNOWY.AI &bull; MOVE YOUR MOUSE TO INTERACT
+      </footer>
+
+      <div class="settings-shell" id="settings-shell" hidden>
+        <button
+          class="settings-backdrop"
+          id="settings-backdrop"
+          type="button"
+          aria-label="Close settings"
+        ></button>
+
+        <section
+          class="settings-panel"
+          id="settings-panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="settings-title"
+        >
+          <div class="settings-panel-header">
+            <div>
+              <p class="settings-kicker">Snowy.ai</p>
+              <h2 id="settings-title">Settings</h2>
+            </div>
+            <button class="settings-close" id="settings-close" type="button" aria-label="Close settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M6 6 18 18"></path>
+                <path d="M18 6 6 18"></path>
+              </svg>
+            </button>
+          </div>
+
+          <p class="settings-description">
+            Configure how Snowy.ai talks, connects, and moves. Settings are saved locally in your browser.
+          </p>
+
+          <form class="settings-form" id="settings-form" autocomplete="off">
+            <section class="settings-section">
+              <div class="settings-section-header">
+                <h3>General</h3>
+                <p>Defaults for the composer and local interaction flow.</p>
+              </div>
+
+              <label class="settings-field">
+                <span>Message placeholder</span>
+                <input
+                  id="setting-input-placeholder"
+                  name="inputPlaceholder"
+                  type="text"
+                  placeholder="Type a message..."
+                />
+              </label>
+
+              <label class="settings-toggle">
+                <span class="settings-toggle-copy">
+                  <strong>Default web search</strong>
+                  <small>Keep the globe toggle enabled whenever the page loads.</small>
+                </span>
+                <input id="setting-default-search" name="defaultSearch" type="checkbox" />
+              </label>
+            </section>
+
+            <section class="settings-section">
+              <div class="settings-section-header">
+                <h3>Connection</h3>
+                <p>Real backend settings used when the page sends a request.</p>
+              </div>
+
+              <label class="settings-field">
+                <span>Endpoint URL</span>
+                <input
+                  id="setting-endpoint"
+                  name="endpoint"
+                  type="url"
+                  placeholder="http://127.0.0.1:8000/chat"
+                />
+              </label>
+
+              <div class="settings-grid">
+                <label class="settings-field">
+                  <span>HTTP method</span>
+                  <select id="setting-method" name="method">
+                    <option value="POST">POST</option>
+                    <option value="PUT">PUT</option>
+                    <option value="PATCH">PATCH</option>
+                  </select>
+                </label>
+
+                <label class="settings-field">
+                  <span>Request timeout (ms)</span>
+                  <input id="setting-request-timeout" name="requestTimeoutMs" type="number" min="1000" step="100" />
+                </label>
+              </div>
+
+              <label class="settings-field">
+                <span>Fallback delay (ms)</span>
+                <input id="setting-fallback-delay" name="fallbackDelayMs" type="number" min="0" step="50" />
+              </label>
+
+              <label class="settings-field">
+                <span>Headers JSON</span>
+                <textarea
+                  id="setting-headers"
+                  name="headers"
+                  rows="5"
+                  placeholder="{&#10;  &quot;Content-Type&quot;: &quot;application/json&quot;&#10;}"
+                ></textarea>
+              </label>
+            </section>
+
+            <section class="settings-section">
+              <div class="settings-section-header">
+                <h3>Voice</h3>
+                <p>Control browser speech synthesis when Snowy.ai replies.</p>
+              </div>
+
+              <label class="settings-toggle">
+                <span class="settings-toggle-copy">
+                  <strong>Enable voice replies</strong>
+                  <small>Use the browser speech engine to speak assistant responses.</small>
+                </span>
+                <input id="setting-enable-voice" name="enableVoice" type="checkbox" />
+              </label>
+
+              <label class="settings-field">
+                <span>Voice language</span>
+                <input id="setting-voice-lang" name="voiceLang" type="text" placeholder="en-US" />
+              </label>
+
+              <div class="settings-grid">
+                <label class="settings-field">
+                  <span>Voice rate</span>
+                  <input id="setting-voice-rate" name="voiceRate" type="range" min="0.6" max="1.6" step="0.05" />
+                  <small class="settings-value" id="setting-voice-rate-value"></small>
+                </label>
+
+                <label class="settings-field">
+                  <span>Voice pitch</span>
+                  <input id="setting-voice-pitch" name="voicePitch" type="range" min="0.6" max="1.8" step="0.05" />
+                  <small class="settings-value" id="setting-voice-pitch-value"></small>
+                </label>
+              </div>
+
+              <label class="settings-field">
+                <span>Voice volume</span>
+                <input id="setting-voice-volume" name="voiceVolume" type="range" min="0" max="1" step="0.05" />
+                <small class="settings-value" id="setting-voice-volume-value"></small>
+              </label>
+            </section>
+
+            <section class="settings-section">
+              <div class="settings-section-header">
+                <h3>Motion</h3>
+                <p>Fine-tune idle timing, blinking rhythm, and eye follow strength.</p>
+              </div>
+
+              <label class="settings-toggle">
+                <span class="settings-toggle-copy">
+                  <strong>Enable idle motion</strong>
+                  <small>Let Snowy.ai look around and scratch its head when left alone.</small>
+                </span>
+                <input id="setting-enable-idle-motion" name="enableIdleMotion" type="checkbox" />
+              </label>
+
+              <div class="settings-grid">
+                <label class="settings-field">
+                  <span>Idle delay (ms)</span>
+                  <input id="setting-idle-delay" name="idleDelayMs" type="number" min="2000" step="250" />
+                </label>
+
+                <label class="settings-field">
+                  <span>Eye follow strength</span>
+                  <input id="setting-eye-follow-strength" name="eyeFollowStrength" type="range" min="6" max="22" step="1" />
+                  <small class="settings-value" id="setting-eye-follow-strength-value"></small>
+                </label>
+              </div>
+
+              <div class="settings-grid">
+                <label class="settings-field">
+                  <span>Blink minimum (ms)</span>
+                  <input id="setting-blink-min" name="blinkMinMs" type="number" min="800" step="100" />
+                </label>
+
+                <label class="settings-field">
+                  <span>Blink maximum (ms)</span>
+                  <input id="setting-blink-max" name="blinkMaxMs" type="number" min="1200" step="100" />
+                </label>
+              </div>
+
+              <label class="settings-field">
+                <span>Idle eye roam range</span>
+                <input id="setting-idle-look-range" name="idleLookRange" type="range" min="8" max="30" step="1" />
+                <small class="settings-value" id="setting-idle-look-range-value"></small>
+              </label>
+            </section>
+
+            <div class="settings-status" id="settings-status" aria-live="polite"></div>
+
+            <div class="settings-actions">
+              <button class="settings-action settings-action-muted" id="settings-reset" type="button">
+                Reset defaults
+              </button>
+              <button class="settings-action settings-action-muted" id="settings-cancel" type="button">
+                Close
+              </button>
+              <button class="settings-action settings-action-primary" type="submit">
+                Save settings
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="./assets/app.js"></script>
+  </body>
+</html>
